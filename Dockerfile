@@ -207,8 +207,10 @@ COPY --from=html /core/Common/3dParty/html /core/Common/3dParty/html
 WORKDIR /core
 RUN sed -i -e 's,$$PWD/src/[^ ]*\.cpp,,' \
     Common/3dParty/html/css/CssCalculator.pri
+# The CSS calculator used by the SVG renderer is linked from HtmlFile2, which is
+# built with CSS_CALCULATOR_WITH_XHTML: match its class layout.
 RUN --mount=type=cache,sharing=locked,target=/emsdk/upstream/emscripten/cache/ \
-    embuild.sh -c "-Wno-register" DesktopEditor/graphics/pro
+    embuild.sh -c "-Wno-register -DCSS_CALCULATOR_WITH_XHTML" DesktopEditor/graphics/pro
 # Outputs /core/build/lib/linux_64/libgraphics.a
 
 
